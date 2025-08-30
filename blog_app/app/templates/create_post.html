@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="post-form">
+    <h2>{% if edit %}Редактирование поста{% else %}Новый пост{% endif %}</h2>
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.title.label }}
+            {{ form.title(class="form-control") }}
+            {% for error in form.title.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.content.label }}
+            {{ form.content(class="form-control", rows=10) }}
+            {% for error in form.content.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.tags.label }}
+            {{ form.tags(class="form-control", placeholder="Введите теги через запятую") }}
+            {% for error in form.tags.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.visibility.label }}
+            {{ form.visibility(class="form-control") }}
+            {% for error in form.visibility.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary") }}
+            {% if edit %}
+            <a href="{{ url_for('main.view_post', post_id=post.id) }}" class="btn btn-secondary">Отмена</a>
+            {% else %}
+            <a href="{{ url_for('main.feed') }}" class="btn btn-secondary">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
